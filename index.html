@@ -1,60 +1,58 @@
 <!doctype html>
 <html lang="pl">
   <head>
-    <!-- ============ HEAD (w Astro: BaseLayout.astro) ============ -->
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Adam Nogaj – architekt | Wronki</title>
     <meta
       name="description"
-      content="Adam Nogaj, architekt. Projekty domów i wnętrz. Zobacz realizacje i napisz."
+      content="Adam Nogaj – architekt z Wronek. Projekty domów i wnętrz. Poznaj realizacje i skontaktuj się."
     />
+
     <link rel="canonical" href="https://TWOJA-DOMENA.pl/" />
 
-    <!-- Open Graph (podgląd linku w social mediach) -->
+    <!-- Social media -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
-    <meta property="og:title" content="Adam Nogaj – architekt" />
+    <meta property="og:title" content="Adam Nogaj – architekt | Wronki" />
     <meta
       property="og:description"
-      content="Projekty domów i wnętrz. Zobacz realizacje."
+      content="Projekty domów i wnętrz. Poznaj realizacje Adama Nogaja."
     />
     <meta property="og:image" content="https://TWOJA-DOMENA.pl/og-image.jpg" />
     <meta property="og:url" content="https://TWOJA-DOMENA.pl/" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- Fonty: odkomentuj i podmień nazwy plików, gdy dostaniesz fonty od designera -->
-    <!-- <link rel="preload" href="/assets/fonts/NAZWA.woff2" as="font" type="font/woff2" crossorigin> -->
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400&family=Rajdhani:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Style: kolejność ma znaczenie -->
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/reset.css" />
-    <link rel="stylesheet" href="/css/typography.css" />
-    <link rel="stylesheet" href="/css/layout.css" />
-    <link rel="stylesheet" href="/css/components.css" />
-    <link rel="stylesheet" href="/css/sections.css" />
+    <!-- Styles -->
+    <link rel="stylesheet" href="/css/style.css" />
 
-    <!-- Skrypty: type="module" ładuje się z opóźnieniem, nie blokuje strony -->
+    <!-- Scripts -->
     <script type="module" src="/js/menu.js"></script>
     <script type="module" src="/js/reveal.js"></script>
     <script type="module" src="/js/contact-form.js"></script>
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Przejdź do treści</a>
-
     <!-- ============ HEADER (w Astro: Header.astro + MobileMenu.astro) ============ -->
     <header class="site-header">
       <div class="container site-header__inner">
         <a
           class="site-header__logo"
           href="/"
-          aria-label="Adam [Nazwisko] – strona główna"
+          aria-label="Adam Nogaj – strona główna"
         >
           <!-- Podmień na logo SVG od designera -->
-          Adam [Nazwisko]
+          Adam Nogaj
         </a>
 
         <button
@@ -163,7 +161,7 @@
           <img
             class="about__photo"
             src="/assets/images/about/adam-800.jpg"
-            alt="Adam [Nazwisko]"
+            alt="Adam Nogaj"
             width="800"
             height="1000"
             loading="lazy"
@@ -295,7 +293,7 @@
     <footer class="site-footer">
       <div class="container site-footer__inner">
         <p>
-          &copy; <span id="year">2026</span> Adam [Nazwisko]. Wszelkie prawa
+          &copy; <span id="year">2026</span> Adam Nogaj. Wszelkie prawa
           zastrzeżone.
         </p>
         <ul class="site-footer__links">
