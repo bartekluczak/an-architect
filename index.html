@@ -34,7 +34,7 @@
     />
 
     <!-- Styles -->
-    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="./css/style.css" />
 
     <!-- Scripts -->
     <script type="module" src="/js/menu.js"></script>
@@ -70,8 +70,8 @@
             width="100%"
           />
         </picture>
-        <div class="container hero__inner">
-          <p class="hero__text">
+        <div class="container hero-inner">
+          <p class="hero-text">
             Przestrzenie, które są nie tylko dobrze zaprojektowane, ale również
             zdrowe, energooszczędne i harmonijnie wpisane w otoczenie.
           </p>
@@ -116,32 +116,34 @@
           Łączę projektowanie z doświadczeniem w prowadzeniu budowy, dbając o
           spójność całego procesu - od koncepcji po realizację.
         </p>
-        <img
-          class="adam-photo"
-          src="./assets/adam-photo.jpg"
-          alt="Adam Nogaj"
-          width="100%"
-        />
-        <p><span>ADAM</span> <span>NOGAJ</span></p>
-        <picture class="about-image-container">
-          <source
-            media="(min-width: 600px)"
-            srcset="./assets/about-section-desktop.png"
-            width="100%"
-          />
+        <div class="adam-container">
           <img
-            src="./assets/about-section-mobile.png"
-            alt=""
-            class="house-image"
+            class="adam-photo"
+            src="./assets/adam-photo.jpg"
+            alt="Adam Nogaj"
             width="100%"
           />
-        </picture>
+          <p><span>ADAM</span> <span>NOGAJ</span></p>
+          <picture class="about-image-container">
+            <source
+              media="(min-width: 600px)"
+              srcset="./assets/about-section-desktop.png"
+              width="100%"
+            />
+            <img
+              src="./assets/about-section-mobile.png"
+              alt=""
+              class="house-image"
+              width="100%"
+            />
+          </picture>
+        </div>
       </section>
 
       <!-- ============ DETAIL ============ -->
       <section></section>
 
-      <!-- ============ CONTAKT ============ -->
+      <!-- ============ CONTACT ============ -->
       <section>
         <h3>[kontakt]</h3>
         <p>Twoja przestrzeń zaczyna się od rozmowy</p>
