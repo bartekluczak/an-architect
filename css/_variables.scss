@@ -88,8 +88,8 @@ $fw-regular: 400;
   @include font-preset($font-manrope, 0.875rem, $fw-extra-light, $color);
 }
 
-@mixin manrope-body-light($color: null) {
-  @include font-preset($font-manrope, 0.875rem, $fw-light, $color);
+@mixin manrope-body-extra-light($color: null) {
+  @include font-preset($font-manrope, 0.875rem, $fw-extra-light, $color);
 }
 
 @mixin manrope-form-extra-light($color: null) {

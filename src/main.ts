@@ -1,4 +1,7 @@
 import { renderProjects } from "./renderProjects";
+import { initMenu } from "./menu";
 
-const container = document.querySelector<HTMLElement>("#projects");
+initMenu();
+
+const container = document.querySelector<HTMLElement>("#projects-list");
 if (container) renderProjects(container);

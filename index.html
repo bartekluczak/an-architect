@@ -37,20 +37,62 @@
     <link rel="stylesheet" href="./css/style.css" />
 
     <!-- Scripts -->
-    <script type="module" src="src/main.ts"></script>
+    <script type="module" src="/src/main.ts"></script>
   </head>
 
   <body>
     <!-- ============ HEADER ============ -->
     <header class="site-header">
-      <!--       
-        <nav id="site-nav" class="site-nav" aria-label="Główna nawigacja">
-          <ul class="site-nav__list">
-            <li><a href="/#realizacje">Realizacje</a></li>
-            <li><a href="/#o-mnie">O mnie</a></li>
-            <li><a href="/#kontakt">Kontakt</a></li>
-          </ul>
-        </nav> -->
+      <a href="#start" class="site-header__logo">
+        <img
+          src="./assets/logo-an.png"
+          alt="AN Architekt"
+          width="48"
+          height="48"
+        />
+      </a>
+
+      <button
+        class="burger"
+        type="button"
+        aria-label="Otwórz menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Główna nawigacja">
+        <ul class="site-nav__list">
+          <li><a href="/#services">USŁUGI</a></li>
+          <li><a href="/#projects">PROJEKTY</a></li>
+          <li><a href="/#about">O MNIE</a></li>
+          <li><a href="/nagrody.html">NAGRODY</a></li>
+          <li><a href="/#contact">KONTAKT</a></li>
+          <li>
+            <a
+              href="https://calendly.com/TWOJ-LOGIN"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16M14 6l6 6-6 6" />
+              </svg>
+              Spotkajmy się
+            </a>
+          </li>
+        </ul>
+      </nav>
     </header>
 
     <main id="main">
@@ -78,18 +120,21 @@
       </section>
 
       <!-- ============ SERVICES ============ -->
-      <section><h3>[usługi]</h3></section>
+      <section class="services" id="services">
+        <h3 class="title ivory">[usługi]</h3>
+      </section>
 
       <!-- ============ PROJECTS ============ -->
 
       <section class="projects" id="projects">
-        <h3>[projekty]</h3>
-        <p>między ideą, a formą</p>
+        <h3 class="title espresso">[projekty]</h3>
+        <p class="projects__tagline">między ideą, a formą</p>
+        <div class="projects__list" id="projects-list"></div>
       </section>
 
       <!-- ============ ABOUT ============ -->
-      <section>
-        <h3>[o mnie]</h3>
+      <section class="about" id="about">
+        <h3 class="title ivory">[o mnie]</h3>
         <p>
           Architekturą zajmuję się od czasów studiów na Wydziale Architektury
           Politechniki Poznańskiej, gdzie równolegle zdobywałem pierwsze
@@ -119,7 +164,7 @@
         <div class="adam-container">
           <img
             class="adam-photo"
-            src="./src/adam-photo.jpg"
+            src="./assets/adam-photo.jpg"
             alt="Adam Nogaj"
             width="100%"
           />
@@ -144,8 +189,8 @@
       <section></section>
 
       <!-- ============ CONTACT ============ -->
-      <section>
-        <h3>[kontakt]</h3>
+      <section class="contact" id="contact">
+        <h3 class="title espresso">[kontakt]</h3>
         <p>Twoja przestrzeń zaczyna się od rozmowy</p>
         <p>Zadaj pytanie ></p>
         <form id="contact-form" class="contact-form" method="POST">

@@ -3,7 +3,7 @@ import { projects } from "./projects";
 const BASE_PATH = "assets/realizacje/";
 const WIDTHS = [480, 800, 1200, 1600];
 const FALLBACK_WIDTH = 800;
-const SIZES = "(min-width: 1200px) 1200px, 100vw";
+const SIZES = "140vw"; // zoom 1.4 na mobilce, więc przeglądarka bierze większy plik
 
 const buildSrcset = (file: string): string =>
   WIDTHS.map((w) => `${BASE_PATH}${file}-${w}.webp ${w}w`).join(", ");
@@ -11,7 +11,7 @@ const buildSrcset = (file: string): string =>
 export function renderProjects(container: HTMLElement): void {
   const fragment = document.createDocumentFragment();
 
-  projects.forEach(({ file, alt, width, height }, index) => {
+  projects.forEach(({ file, alt, width, height, zoom }, index) => {
     const figure = document.createElement("figure");
     figure.className = "projects__item";
 
@@ -32,12 +32,17 @@ export function renderProjects(container: HTMLElement): void {
       img.loading = "lazy";
     }
 
-    const caption = document.createElement("figcaption"); // ← nowy element dla każdego zdjęcia
+    const frame = document.createElement("div");
+    frame.className = "projects__frame";
+    frame.appendChild(img);
+
+    const caption = document.createElement("figcaption");
     caption.className = "projects__number";
 
-    figure.appendChild(img);
+    figure.appendChild(frame);
     figure.appendChild(caption);
     fragment.appendChild(figure);
+    if (zoom) img.style.setProperty("--zoom", String(zoom));
   });
 
   container.appendChild(fragment);
