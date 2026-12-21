@@ -1,311 +1,241 @@
 <!doctype html>
 <html lang="pl">
   <head>
-    <!-- ============ HEAD (w Astro: BaseLayout.astro) ============ -->
-    <meta charset="utf-8" />
+    <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Adam Nogaj – architekt | Wronki</title>
     <meta
       name="description"
-      content="Adam Nogaj, architekt. Projekty domów i wnętrz. Zobacz realizacje i napisz."
+      content="Adam Nogaj – architekt z Wronek. Projekty domów i wnętrz. Poznaj realizacje i skontaktuj się."
     />
+
     <link rel="canonical" href="https://TWOJA-DOMENA.pl/" />
 
-    <!-- Open Graph (podgląd linku w social mediach) -->
+    <!-- Social media -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
-    <meta property="og:title" content="Adam Nogaj – architekt" />
+    <meta property="og:title" content="Adam Nogaj – architekt | Wronki" />
     <meta
       property="og:description"
-      content="Projekty domów i wnętrz. Zobacz realizacje."
+      content="Projekty domów i wnętrz. Poznaj realizacje Adama Nogaja."
     />
     <meta property="og:image" content="https://TWOJA-DOMENA.pl/og-image.jpg" />
     <meta property="og:url" content="https://TWOJA-DOMENA.pl/" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
-    <!-- Fonty: odkomentuj i podmień nazwy plików, gdy dostaniesz fonty od designera -->
-    <!-- <link rel="preload" href="/assets/fonts/NAZWA.woff2" as="font" type="font/woff2" crossorigin> -->
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400&family=Rajdhani:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
 
-    <!-- Style: kolejność ma znaczenie -->
-    <link rel="stylesheet" href="/css/tokens.css" />
-    <link rel="stylesheet" href="/css/reset.css" />
-    <link rel="stylesheet" href="/css/typography.css" />
-    <link rel="stylesheet" href="/css/layout.css" />
-    <link rel="stylesheet" href="/css/components.css" />
-    <link rel="stylesheet" href="/css/sections.css" />
+    <!-- Styles -->
+    <link rel="stylesheet" href="./css/style.css" />
 
-    <!-- Skrypty: type="module" ładuje się z opóźnieniem, nie blokuje strony -->
-    <script type="module" src="/js/menu.js"></script>
-    <script type="module" src="/js/reveal.js"></script>
-    <script type="module" src="/js/contact-form.js"></script>
+    <!-- Scripts -->
+    <script type="module" src="/src/main.ts"></script>
   </head>
 
   <body>
-    <a class="skip-link" href="#main">Przejdź do treści</a>
-
-    <!-- ============ HEADER (w Astro: Header.astro + MobileMenu.astro) ============ -->
+    <!-- ============ HEADER ============ -->
     <header class="site-header">
-      <div class="container site-header__inner">
-        <a
-          class="site-header__logo"
-          href="/"
-          aria-label="Adam [Nazwisko] – strona główna"
-        >
-          <!-- Podmień na logo SVG od designera -->
-          Adam [Nazwisko]
-        </a>
+      <a href="#start" class="site-header__logo">
+        <img
+          src="./assets/logo-an.png"
+          alt="AN Architekt"
+          width="48"
+          height="48"
+        />
+      </a>
 
-        <button
-          class="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="site-nav"
-        >
-          <span class="menu-toggle__label">Menu</span>
-        </button>
+      <button
+        class="burger"
+        type="button"
+        aria-label="Otwórz menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+        <span class="burger__line"></span>
+      </button>
 
-        <nav id="site-nav" class="site-nav" aria-label="Główna nawigacja">
-          <ul class="site-nav__list">
-            <li><a href="/#realizacje">Realizacje</a></li>
-            <li><a href="/#o-mnie">O mnie</a></li>
-            <li><a href="/#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
-      </div>
+      <nav id="site-nav" class="site-nav" aria-label="Główna nawigacja">
+        <ul class="site-nav__list">
+          <li><a href="/#services">USŁUGI</a></li>
+          <li><a href="/#projects">PROJEKTY</a></li>
+          <li><a href="/#about">O MNIE</a></li>
+          <li><a href="/nagrody.html">NAGRODY</a></li>
+          <li><a href="/#contact">KONTAKT</a></li>
+          <li>
+            <a
+              href="https://calendly.com/TWOJ-LOGIN"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                aria-hidden="true"
+              >
+                <path d="M4 12h16M14 6l6 6-6 6" />
+              </svg>
+              Spotkajmy się
+            </a>
+          </li>
+        </ul>
+      </nav>
     </header>
 
     <main id="main">
-      <!-- ============ SEKCJA: HERO (w Astro: Hero.astro) ============ -->
+      <!-- ============ HERO ============ -->
       <section class="hero" id="start">
-        <div class="container hero__inner">
-          <h1 class="hero__title">[Nagłówek z projektu designera]</h1>
-          <p class="hero__lead">
-            [Krótkie zdanie o tym, czym zajmuje się Adam.]
-          </p>
-          <a class="button" href="#realizacje">Zobacz realizacje</a>
-        </div>
-
-        <!-- Zdjęcie hero: pierwsze na stronie, więc BEZ loading="lazy", z fetchpriority -->
-        <picture class="hero__media">
-          <!-- <source type="image/avif" srcset="/assets/images/hero/hero-800.avif 800w, /assets/images/hero/hero-1600.avif 1600w" sizes="100vw"> -->
-          <!-- <source type="image/webp" srcset="/assets/images/hero/hero-800.webp 800w, /assets/images/hero/hero-1600.webp 1600w" sizes="100vw"> -->
+        <picture class="hero-banner-container">
+          <source
+            media="(min-width: 600px)"
+            srcset="./assets/desktop-hero.png"
+          />
           <img
-            src="/assets/images/hero/hero-1600.jpg"
-            alt="[Opis zdjęcia, np. elewacja domu nad jeziorem]"
-            width="1600"
-            height="900"
+            src="./assets/mobile-hero.png"
+            alt="dom pasywny"
+            class="house-image"
             fetchpriority="high"
+            width="100%"
           />
         </picture>
-      </section>
-      <!-- ============ /HERO ============ -->
-
-      <!-- ============ SEKCJA: REALIZACJE (w Astro: Projects.astro + ProjectCard.astro) ============ -->
-      <section
-        class="projects"
-        id="realizacje"
-        aria-labelledby="realizacje-title"
-      >
-        <div class="container">
-          <h2 id="realizacje-title">Realizacje</h2>
-
-          <ul class="projects__grid">
-            <!-- Karta realizacji Z podstroną: cała karta jest linkiem -->
-            <li class="project-card">
-              <a
-                class="project-card__link"
-                href="/projects/dom-nad-jeziorem.html"
-              >
-                <img
-                  class="project-card__image"
-                  src="/assets/images/projects/dom-nad-jeziorem/cover-800.jpg"
-                  srcset="
-                    /assets/images/projects/dom-nad-jeziorem/cover-400.jpg   400w,
-                    /assets/images/projects/dom-nad-jeziorem/cover-800.jpg   800w,
-                    /assets/images/projects/dom-nad-jeziorem/cover-1200.jpg 1200w
-                  "
-                  sizes="(min-width: 960px) 33vw, 100vw"
-                  alt="[Opis zdjęcia]"
-                  width="800"
-                  height="600"
-                  loading="lazy"
-                />
-                <h3 class="project-card__title">Dom nad jeziorem</h3>
-                <p class="project-card__meta">[Lokalizacja], 2024</p>
-              </a>
-            </li>
-
-            <!-- Karta realizacji BEZ podstrony: bez linku -->
-            <li class="project-card">
-              <img
-                class="project-card__image"
-                src="/assets/images/projects/PROJEKT-2/cover-800.jpg"
-                alt="[Opis zdjęcia]"
-                width="800"
-                height="600"
-                loading="lazy"
-              />
-              <h3 class="project-card__title">[Nazwa realizacji]</h3>
-              <p class="project-card__meta">[Lokalizacja], [rok]</p>
-            </li>
-
-            <!-- Kolejne karty: skopiuj blok <li class="project-card"> -->
-          </ul>
+        <div class="container hero-inner">
+          <p class="hero-text">
+            Przestrzenie, które są nie tylko dobrze zaprojektowane, ale również
+            zdrowe, energooszczędne i harmonijnie wpisane w otoczenie.
+          </p>
         </div>
       </section>
-      <!-- ============ /REALIZACJE ============ -->
 
-      <!-- ============ SEKCJA: O MNIE (w Astro: About.astro) ============ -->
-      <section class="about" id="o-mnie" aria-labelledby="o-mnie-title">
-        <div class="container about__inner">
+      <!-- ============ SERVICES ============ -->
+      <section class="services" id="services">
+        <h3 class="title ivory">[usługi]</h3>
+      </section>
+
+      <!-- ============ PROJECTS ============ -->
+
+      <section class="projects" id="projects">
+        <h3 class="title espresso">[projekty]</h3>
+        <p class="projects__tagline">między ideą, a formą</p>
+        <div class="projects__list" id="projects-list"></div>
+      </section>
+
+      <!-- ============ ABOUT ============ -->
+      <section class="about" id="about">
+        <h3 class="title ivory">[o mnie]</h3>
+        <p>
+          Architekturą zajmuję się od czasów studiów na Wydziale Architektury
+          Politechniki Poznańskiej, gdzie równolegle zdobywałem pierwsze
+          doświadczenie zawodowe w autorskiej pracowni architektonicznej.
+        </p>
+        <p>
+          Od 2007 roku rozwijałem swoje umiejętności jako asystent architekta,
+          uczestnicząc w realizacji projektów na różnych etapach - od pierwszych
+          koncepcji aż po dokumentację wykonawczą.
+        </p>
+        <p>
+          Od 2017 roku prowadzę własną pracownię, tworząc przemyślane,
+          funkcjonalne oraz estetyczne projekty dopasowane do potrzeb inwestorów
+          i współczesnych wyzwań środowiskowych.
+        </p>
+        <p>
+          Zajmuję się projektowaniem różnych obiektów - od domów
+          jednorodzinnych, również tych w standardzie pasywnym i
+          zeroenergetycznym, przez obiekty wielorodzinne, aż po obiekty
+          użyteczności publicznej, usługowe, komercyjne i przemysłowe - w tym
+          hale i wiaty.
+        </p>
+        <p>
+          Łączę projektowanie z doświadczeniem w prowadzeniu budowy, dbając o
+          spójność całego procesu - od koncepcji po realizację.
+        </p>
+        <div class="adam-container">
           <img
-            class="about__photo"
-            src="/assets/images/about/adam-800.jpg"
-            alt="Adam [Nazwisko]"
-            width="800"
-            height="1000"
-            loading="lazy"
+            class="adam-photo"
+            src="./assets/adam-photo.jpg"
+            alt="Adam Nogaj"
+            width="100%"
           />
-
-          <div class="about__text">
-            <h2 id="o-mnie-title">O mnie</h2>
-            <p>
-              [Akapit o Adamie: wykształcenie, doświadczenie, podejście do
-              projektowania.]
-            </p>
-            <p>[Drugi akapit: zakres usług, uprawnienia, izba architektów.]</p>
-          </div>
+          <p><span>ADAM</span> <span>NOGAJ</span></p>
+          <picture class="about-image-container">
+            <source
+              media="(min-width: 600px)"
+              srcset="./assets/about-section-desktop.png"
+              width="100%"
+            />
+            <img
+              src="./assets/about-section-mobile.png"
+              alt=""
+              class="house-image"
+              width="100%"
+            />
+          </picture>
         </div>
       </section>
-      <!-- ============ /O MNIE ============ -->
 
-      <!-- ============ SEKCJA: KONTAKT (w Astro: Contact.astro + ContactForm.astro) ============ -->
-      <section class="contact" id="kontakt" aria-labelledby="kontakt-title">
-        <div class="container contact__inner">
-          <div class="contact__info">
-            <h2 id="kontakt-title">Kontakt</h2>
-            <p>
-              Opisz krótko, co chcesz zbudować. Odpowiem w ciągu [X] dni
-              roboczych.
-            </p>
-            <address class="contact__details">
-              <a href="mailto:kontakt@TWOJA-DOMENA.pl"
-                >kontakt@TWOJA-DOMENA.pl</a
-              ><br />
-              <a href="tel:+48000000000">+48 000 000 000</a><br />
-              [Ulica 1, 00-000 Miasto]
-            </address>
-          </div>
+      <!-- ============ DETAIL ============ -->
+      <section></section>
 
-          <!--
-          Formularz: action zostanie ustawiony po wyborze hostingu / usługi.
-          - Web3Forms:  https://api.web3forms.com/submit  (+ ukryte pole access_key)
-          - Formspree:  https://formspree.io/f/TWOJ_ID
-          - Netlify:    dodaj atrybuty data-netlify="true" i name="kontakt"
-          data-endpoint czyta contact-form.js; bez JS formularz wyśle się zwykłym POST na action.
-        -->
-          <form
-            class="contact-form"
-            id="contact-form"
-            action="REPLACE_WITH_FORM_ENDPOINT"
-            method="POST"
-            data-endpoint="REPLACE_WITH_FORM_ENDPOINT"
-            novalidate
-          >
-            <div class="field">
-              <label for="cf-name">Imię i nazwisko</label>
-              <input
-                id="cf-name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-              />
-              <p class="field__error" id="cf-name-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="cf-email">E-mail</label>
-              <input
-                id="cf-email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-              />
-              <p class="field__error" id="cf-email-error" hidden></p>
-            </div>
-
-            <div class="field">
-              <label for="cf-phone">Telefon (opcjonalnie)</label>
-              <input id="cf-phone" name="phone" type="tel" autocomplete="tel" />
-            </div>
-
-            <div class="field">
-              <label for="cf-message">Wiadomość</label>
-              <textarea
-                id="cf-message"
-                name="message"
-                rows="6"
-                required
-              ></textarea>
-              <p class="field__error" id="cf-message-error" hidden></p>
-            </div>
-
-            <!-- Honeypot: ukryte pole dla botów. Człowiek go nie widzi, więc nie wypełni. -->
-            <div class="field field--hp" aria-hidden="true">
-              <label for="cf-website">Nie wypełniaj tego pola</label>
-              <input
-                id="cf-website"
-                name="website"
-                type="text"
-                tabindex="-1"
-                autocomplete="off"
-              />
-            </div>
-
-            <div class="field field--checkbox">
-              <input id="cf-consent" name="consent" type="checkbox" required />
-              <label for="cf-consent">
-                Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na
-                wiadomość.
-                <a href="/polityka-prywatnosci.html">Polityka prywatności</a>
-              </label>
-              <p class="field__error" id="cf-consent-error" hidden></p>
-            </div>
-
-            <button class="button" type="submit">Wyślij wiadomość</button>
-
-            <!-- Komunikat sukces/błąd: czytany przez czytniki ekranu -->
-            <p
-              class="contact-form__status"
-              id="contact-form-status"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </form>
-        </div>
+      <!-- ============ CONTACT ============ -->
+      <section class="contact" id="contact">
+        <h3 class="title espresso">[kontakt]</h3>
+        <p>Twoja przestrzeń zaczyna się od rozmowy</p>
+        <p>Zadaj pytanie ></p>
+        <form id="contact-form" class="contact-form" method="POST">
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Imię"
+            required
+          />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Email"
+            required
+          />
+          <textarea
+            id="message"
+            name="message"
+            rows="5"
+            placeholder="Treść"
+            required
+          ></textarea>
+          <button type="submit">Wyślij</button>
+        </form>
+        <img class="and-icon" src="./assets/&.png" alt="&" />
+        <p>Zarezerwuj czas na spotkanie ></p>
+        <a href=""><div>WYBIERZ TERMIN</div></a>
       </section>
-      <!-- ============ /KONTAKT ============ -->
     </main>
 
-    <!-- ============ FOOTER (w Astro: Footer.astro) ============ -->
+    <!-- ============ FOOTER  ============ -->
     <footer class="site-footer">
-      <div class="container site-footer__inner">
+      <img class="an-logo" src="./assets/logo-an.png" alt="AN" />
+      <p>BIURO PROJEKTOWE AN-ARCHITEKT ADAM NOGAJ</p>
+      <p>UL. TOPOLOWA 9</p>
+      <p>64-510 WRONKI</p>
+      <p>NIP 7872011923</p>
+      <p>660 - 699 - 215</p>
+      <p>AN13@WP.PL</p>
+      <div>
         <p>
-          &copy; <span id="year">2026</span> Adam [Nazwisko]. Wszelkie prawa
-          zastrzeżone.
+          <img src="./assets/fb.png" alt="social-logo" /> <span>FACEBOOK</span>
         </p>
-        <ul class="site-footer__links">
-          <li>
-            <a href="https://www.instagram.com/PROFIL" rel="noopener"
-              >Instagram</a
-            >
-          </li>
-          <li><a href="/polityka-prywatnosci.html">Polityka prywatności</a></li>
-        </ul>
       </div>
     </footer>
   </body>

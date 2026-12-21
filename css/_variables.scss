@@ -1,0 +1,101 @@
+// ==========================================================================
+// Colors
+// ==========================================================================
+$ivory: #faf2e9;
+$papaya: #ffa642;
+$seashell: #fffcf9;
+$espresso-900: #41280d;
+$espresso-950: #231f1a;
+$black: #000;
+
+// ==========================================================================
+// Font families
+// ==========================================================================
+$font-rajdhani: "Rajdhani", sans-serif;
+$font-manrope: "Manrope", sans-serif;
+
+// ==========================================================================
+// Font weights
+// ==========================================================================
+$fw-extra-light: 200;
+$fw-light: 300;
+$fw-regular: 400;
+
+// ==========================================================================
+// Base mixin
+// ==========================================================================
+@mixin font-preset(
+  $family,
+  $size,
+  $weight,
+  $color: null,
+  $line-height: null,
+  $letter-spacing: null
+) {
+  font-family: $family;
+  font-size: $size;
+  font-weight: $weight;
+
+  @if $color {
+    color: $color;
+  }
+  @if $line-height {
+    line-height: $line-height;
+  }
+  @if $letter-spacing {
+    letter-spacing: $letter-spacing;
+  }
+}
+
+// ==========================================================================
+// Rajdhani
+// ==========================================================================
+@mixin rajdhani-h2-light($color: null) {
+  @include font-preset($font-rajdhani, 2.5rem, $fw-light, $color);
+}
+
+@mixin rajdhani-h3-light($color: null) {
+  @include font-preset($font-rajdhani, 1.75rem, $fw-light, $color);
+}
+
+@mixin rajdhani-h3-regular($color: null) {
+  @include font-preset($font-rajdhani, 1.75rem, $fw-regular, $color);
+}
+
+@mixin rajdhani-h4-light($color: null) {
+  @include font-preset($font-rajdhani, 1.375rem, $fw-light, $color);
+}
+
+@mixin rajdhani-small-regular($color: null) {
+  @include font-preset($font-rajdhani, 1.125rem, $fw-regular, $color, normal);
+}
+
+@mixin rajdhani-button-regular($color: null) {
+  @include font-preset(
+    $font-rajdhani,
+    1rem,
+    $fw-regular,
+    $color,
+    110%,
+    0.02rem
+  );
+}
+
+// ==========================================================================
+// Manrope
+// ==========================================================================
+@mixin manrope-small-light($color: null) {
+  @include font-preset($font-manrope, 0.875rem, $fw-extra-light, $color);
+}
+
+@mixin manrope-body-extra-light($color: null) {
+  @include font-preset($font-manrope, 0.875rem, $fw-extra-light, $color);
+}
+
+@mixin manrope-form-extra-light($color: null) {
+  @include font-preset($font-manrope, 1.375rem, $fw-extra-light, $color);
+}
+
+@mixin manrope-eyebrow-extra-light($color: null) {
+  @include font-preset($font-manrope, 1.125rem, $fw-extra-light, $color);
+}
