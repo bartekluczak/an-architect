@@ -1,3 +1,32 @@
 body {
   margin: 0;
+}
+
+.projects {
+  background-color: #faf2e9;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  counter-reset: project;
+}
+.projects__item {
+  margin-inline: 0;
+  counter-increment: project;
+}
+.projects__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.projects__number {
+  margin-top: 0.5rem;
+  border-bottom: 1px solid #41280d;
+  text-align: left;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.375rem;
+  font-weight: 300;
+  color: #41280d;
+}
+.projects__number::before {
+  content: counter(project, decimal-leading-zero);
 }/*# sourceMappingURL=style.css.map */

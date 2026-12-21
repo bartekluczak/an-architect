@@ -1,5 +1,34 @@
-@use "../css/_variables.scss";
+@use "variables" as *;
 
 body {
   margin: 0;
+}
+.projects {
+  background-color: $ivory;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  counter-reset: project; // zerujemy licznik
+
+  &__item {
+    margin-inline: 0;
+    counter-increment: project; // każde zdjęcie +1
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__number {
+    margin-top: 0.5rem;
+    border-bottom: 1px solid $espresso-900;
+    text-align: left;
+    @include rajdhani-h4-light($espresso-900);
+
+    &::before {
+      content: counter(project, decimal-leading-zero);
+    }
+  }
 }
