@@ -293,7 +293,8 @@ body {
       transition:
         color 0.3s,
         transform 0.3s;
-      @include rajdhani-small-regular($ivory);
+      @include manrope-body-extra-light;
+      color: $ivory;
     }
 
     &[aria-expanded="true"] {
@@ -303,7 +304,7 @@ body {
       }
 
       .services__title {
-        color: $papaya;
+        @include rajdhani-small-regular($papaya);
       }
     }
   }

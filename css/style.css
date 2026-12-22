@@ -291,18 +291,21 @@ body {
   display: inline-block;
   transform-origin: left center;
   transition: color 0.3s, transform 0.3s;
-  font-family: "Rajdhani", sans-serif;
-  font-size: 1.125rem;
-  font-weight: 400;
+  font-family: "Manrope", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 200;
   color: #faf2e9;
-  line-height: normal;
 }
 .services__trigger[aria-expanded=true]::before {
   color: #ffa642;
   transform: translateY(-0.1rem) scale(0.9);
 }
 .services__trigger[aria-expanded=true] .services__title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 1.125rem;
+  font-weight: 400;
   color: #ffa642;
+  line-height: normal;
 }
 .services__title {
   font-family: "Rajdhani", sans-serif;
