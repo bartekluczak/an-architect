@@ -1,4 +1,5 @@
 @use "variables" as *;
+
 html {
   scroll-behavior: smooth;
 }
@@ -26,7 +27,7 @@ body {
   background: $espresso-950;
 }
 
-.services__title,
+.services__title-main,
 .about__title {
   padding: 3.5rem 1rem 5rem 1rem;
 }
@@ -257,5 +258,90 @@ body {
     text-transform: uppercase;
     text-decoration: none;
     @include rajdhani-small-regular($espresso-950);
+  }
+}
+.services {
+  background: $espresso-950;
+  padding-block-end: 1rem;
+
+  &__list {
+    counter-reset: service;
+    padding-inline: 1rem;
+  }
+
+  &__heading {
+    margin: 0;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100%;
+    padding-block: 0.875rem;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+
+    // numer generuje licznik, więc nowe usługi numerują się same
+    &::before {
+      counter-increment: service;
+      content: counter(service, decimal-leading-zero);
+      @include manrope-body-extra-light($ivory);
+    }
+
+    &[aria-expanded="true"] .services__title {
+      color: $papaya;
+    }
+  }
+
+  &__title {
+    @include rajdhani-small-light($ivory);
+    transition: color 0.3s;
+  }
+
+  // animowane rozwijanie bez znajomości wysokości
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; // zamknięta treść nie łapie fokusu klawiatury
+    transition:
+      grid-template-rows 0.35s ease,
+      visibility 0s linear 0.35s;
+
+    &.is-open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.35s ease,
+        visibility 0s;
+    }
+  }
+
+  &__panel-inner {
+    overflow: hidden;
+    min-height: 0;
+    padding-inline: 0.5rem;
+  }
+
+  &__text {
+    margin: 0;
+    padding-block: 0.5rem 1.5rem;
+    @include manrope-body-extra-light($seashell);
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 11rem;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__panel {
+    transition: none;
   }
 }

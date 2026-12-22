@@ -69,6 +69,9 @@ $fw-regular: 400;
 @mixin rajdhani-small-regular($color: null) {
   @include font-preset($font-rajdhani, 1.125rem, $fw-regular, $color, normal);
 }
+@mixin rajdhani-small-light($color: null) {
+  @include font-preset($font-rajdhani, 1.125rem, $fw-light, $color, normal);
+}
 
 @mixin rajdhani-button-regular($color: null) {
   @include font-preset(

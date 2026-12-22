@@ -3,8 +3,8 @@ import { readdir, mkdir } from "node:fs/promises";
 import path from "node:path";
 
 const IN = "src-img";
-const OUT = "assets/realizacje";
-const WIDTHS = [480, 800, 1200, 1600];
+const OUT = "assets/services";
+const WIDTHS = [480, 800, 1200];
 
 await mkdir(OUT, { recursive: true });
 

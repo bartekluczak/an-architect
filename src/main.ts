@@ -1,6 +1,7 @@
 import { renderProjects } from "./renderProjects";
 import { projects } from "./projects";
 import { initMenu } from "./menu";
+import { renderServices } from "./renderServices";
 
 initMenu();
 
@@ -11,3 +12,6 @@ document.querySelectorAll<HTMLElement>("[data-group]").forEach((container) => {
     projects.filter((p) => p.group === group),
   );
 });
+
+const servicesList = document.querySelector<HTMLElement>("#services-list");
+if (servicesList) renderServices(servicesList);
