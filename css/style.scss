@@ -339,6 +339,28 @@ body {
     margin-bottom: 1.5rem;
   }
 }
+.footer {
+  background: $papaya;
+  padding: 1.5rem 1rem;
+  &__logo {
+    width: 5.375rem;
+    height: 4.75rem;
+    aspect-ratio: 43/38;
+  }
+  &__name {
+    @include rajdhani-small-regular($black);
+  }
+  &__data {
+    margin: 0;
+    @include rajdhani-button-regular($black);
+  }
+  &__social {
+    display: flex;
+    align-items: center;
+    @include rajdhani-button-regular($black);
+    gap: 0.5rem;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .services__panel {
