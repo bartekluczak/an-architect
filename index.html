@@ -121,46 +121,53 @@
 
       <!-- ============ SERVICES ============ -->
       <section class="services" id="services">
-        <h3 class="title ivory">[usługi]</h3>
+        <h3 class="title ivory services__title">[usługi]</h3>
       </section>
 
       <!-- ============ PROJECTS ============ -->
 
+      <!-- projekty: lista główna + dom pasywny -->
       <section class="projects" id="projects">
-        <h3 class="title espresso">[projekty]</h3>
+        <h3 class="title espresso projects__title">[projekty]</h3>
         <p class="projects__tagline">między ideą, a formą</p>
-        <div class="projects__list" id="projects-list"></div>
+        <div class="projects__list" data-group="main"></div>
+        <div
+          class="projects__list projects__list--passive"
+          data-group="passive"
+        ></div>
       </section>
 
       <!-- ============ ABOUT ============ -->
       <section class="about" id="about">
-        <h3 class="title ivory">[o mnie]</h3>
-        <p>
-          Architekturą zajmuję się od czasów studiów na Wydziale Architektury
-          Politechniki Poznańskiej, gdzie równolegle zdobywałem pierwsze
-          doświadczenie zawodowe w autorskiej pracowni architektonicznej.
-        </p>
-        <p>
-          Od 2007 roku rozwijałem swoje umiejętności jako asystent architekta,
-          uczestnicząc w realizacji projektów na różnych etapach - od pierwszych
-          koncepcji aż po dokumentację wykonawczą.
-        </p>
-        <p>
-          Od 2017 roku prowadzę własną pracownię, tworząc przemyślane,
-          funkcjonalne oraz estetyczne projekty dopasowane do potrzeb inwestorów
-          i współczesnych wyzwań środowiskowych.
-        </p>
-        <p>
-          Zajmuję się projektowaniem różnych obiektów - od domów
-          jednorodzinnych, również tych w standardzie pasywnym i
-          zeroenergetycznym, przez obiekty wielorodzinne, aż po obiekty
-          użyteczności publicznej, usługowe, komercyjne i przemysłowe - w tym
-          hale i wiaty.
-        </p>
-        <p>
-          Łączę projektowanie z doświadczeniem w prowadzeniu budowy, dbając o
-          spójność całego procesu - od koncepcji po realizację.
-        </p>
+        <h3 class="title ivory about__title">[o mnie]</h3>
+        <div class="about__text">
+          <p class="about__tagline">
+            Architekturą zajmuję się od czasów studiów na Wydziale Architektury
+            Politechniki Poznańskiej, gdzie równolegle zdobywałem pierwsze
+            doświadczenie zawodowe w autorskiej pracowni architektonicznej.
+          </p>
+          <p class="about__tagline">
+            Od 2007 roku rozwijałem swoje umiejętności jako asystent architekta,
+            uczestnicząc w realizacji projektów na różnych etapach - od
+            pierwszych koncepcji aż po dokumentację wykonawczą.
+          </p>
+          <p class="about__tagline">
+            Od 2017 roku prowadzę własną pracownię, tworząc przemyślane,
+            funkcjonalne oraz estetyczne projekty dopasowane do potrzeb
+            inwestorów i współczesnych wyzwań środowiskowych.
+          </p>
+          <p class="about__tagline">
+            Zajmuję się projektowaniem różnych obiektów - od domów
+            jednorodzinnych, również tych w standardzie pasywnym i
+            zeroenergetycznym, przez obiekty wielorodzinne, aż po obiekty
+            użyteczności publicznej, usługowe, komercyjne i przemysłowe - w tym
+            hale i wiaty.
+          </p>
+          <p class="about__tagline">
+            Łączę projektowanie z doświadczeniem w prowadzeniu budowy, dbając o
+            spójność całego procesu - od koncepcji po realizację.
+          </p>
+        </div>
         <div class="adam-container">
           <img
             class="adam-photo"
@@ -168,7 +175,11 @@
             alt="Adam Nogaj"
             width="100%"
           />
-          <p><span>ADAM</span> <span>NOGAJ</span></p>
+          <p class="about__name">
+            <span class="about__name-light">ADAM</span
+            ><span class="about__name-bold">NOGAJ</span>
+          </p>
+
           <picture class="about-image-container">
             <source
               media="(min-width: 600px)"
@@ -186,7 +197,14 @@
       </section>
 
       <!-- ============ DETAIL ============ -->
-      <section></section>
+      <section class="projects projects--detail">
+        <div
+          class="projects__list projects--detail-first"
+          data-group="more"
+        ></div>
+        <h2 class="projects__heading">architektura detalu</h2>
+        <div class="projects__list" data-group="detail"></div>
+      </section>
 
       <!-- ============ CONTACT ============ -->
       <section class="contact" id="contact">

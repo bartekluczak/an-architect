@@ -1,3 +1,11 @@
+html {
+  scroll-behavior: smooth;
+}
+
+main {
+  counter-reset: project;
+}
+
 body {
   margin: 0;
 }
@@ -25,10 +33,13 @@ body {
   background: #231f1a;
 }
 
+.services__title,
+.about__title {
+  padding: 3.5rem 1rem 5rem 1rem;
+}
+
 .title {
   margin: 0;
-  padding: 3.5rem 1rem 1.5rem 1rem;
-  padding-inline: 1rem;
   font-family: "Manrope", sans-serif;
   font-size: 0.875rem;
   font-weight: 200;
@@ -44,13 +55,20 @@ body {
 
 .projects {
   background-color: #faf2e9;
-  padding-block-end: 2.5rem;
+}
+.projects__title {
+  padding: 3.5rem 1rem 1.5rem 1rem;
 }
 .projects__list {
   display: flex;
   flex-direction: column;
   gap: 3.5rem;
-  counter-reset: project;
+  padding-block-end: 3.5rem;
+}
+.projects__list--passive {
+  padding-inline: 1rem;
+  padding-block: 5rem;
+  gap: 2rem;
 }
 .projects__tagline {
   font-family: "Rajdhani", sans-serif;
@@ -64,7 +82,6 @@ body {
 }
 .projects__item {
   margin: 0;
-  counter-increment: project;
 }
 .projects__frame {
   aspect-ratio: 4/3;
@@ -79,10 +96,13 @@ body {
   transform: scale(var(--zoom, 1.2));
 }
 .projects__number {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  counter-increment: project;
   margin-top: 0.5rem;
-  padding-left: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
   border-bottom: 1px solid #ffa642;
-  text-align: left;
   font-family: "Manrope", sans-serif;
   font-size: 1.375rem;
   font-weight: 200;
@@ -91,9 +111,63 @@ body {
 .projects__number::before {
   content: counter(project, decimal-leading-zero);
 }
+.projects--detail {
+  padding-block: 7.5rem;
+  padding-inline: 1rem;
+}
+.projects__list--passive, .projects--detail {
+  background: #ffa642;
+}
+.projects__list--passive .projects__number, .projects--detail .projects__number {
+  color: #41280d;
+  border-bottom-color: #41280d;
+}
+.projects--detail-first {
+  padding-block-end: 0;
+}
+.projects__heading {
+  text-align: right;
+  padding-block: 3.5rem;
+  margin: 0;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: #41280d;
+}
 
-html {
-  scroll-behavior: smooth;
+.about__title {
+  text-align: right;
+  margin: 0;
+}
+.about__tagline {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 200;
+  color: #faf2e9;
+  padding-inline: 1rem;
+}
+.about-image-container {
+  display: flex;
+}
+.about__text {
+  padding-block-end: 5rem;
+}
+
+.about__name {
+  margin: 0;
+  padding-inline: 0.25rem;
+  font-family: "Manrope", sans-serif;
+  font-size: 16.7vw;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fffcf9;
+  padding-block-end: 5rem;
+}
+.about__name-light {
+  font-weight: 200;
+}
+.about__name-bold {
+  font-weight: 700;
 }
 
 .site-header {
