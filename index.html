@@ -209,24 +209,39 @@
 
       <!-- ============ CONTACT ============ -->
       <section class="contact" id="contact">
-        <h3 class="title espresso">[kontakt]</h3>
-        <p>Twoja przestrzeń zaczyna się od rozmowy</p>
-        <p>Zadaj pytanie ></p>
-        <form id="contact-form" class="contact-form" method="POST">
+        <h3 class="title espresso contact__title">[kontakt]</h3>
+        <h4 class="contact__lead">
+          Twoja przestrzeń<br />zaczyna się od rozmowy
+        </h4>
+        <p class="contact__ask">Zadaj pytanie &gt;</p>
+
+        <form
+          id="contact-form"
+          class="contact__form"
+          action="https://formspree.io/f/xgaypaly"
+          method="POST"
+        >
+          <label class="sr-only" for="name">Imię</label>
           <input
-            type="text"
             id="name"
             name="name"
+            type="text"
             placeholder="Imię"
+            autocomplete="name"
             required
           />
+
+          <label class="sr-only" for="email">Email</label>
           <input
-            type="email"
             id="email"
             name="email"
+            type="email"
             placeholder="Email"
+            autocomplete="email"
             required
           />
+
+          <label class="sr-only" for="message">Treść</label>
           <textarea
             id="message"
             name="message"
@@ -234,11 +249,57 @@
             placeholder="Treść"
             required
           ></textarea>
-          <button type="submit">Wyślij</button>
+
+          <!-- pułapka na boty: człowiek tego pola nie widzi -->
+          <input
+            type="text"
+            name="_gotcha"
+            class="sr-only"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <button class="contact__submit" type="submit">
+            wyślij
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16M14 6l6 6-6 6" />
+            </svg>
+          </button>
+
+          <p class="contact__status" role="status" aria-live="polite"></p>
         </form>
-        <img class="and-icon" src="./assets/&.png" alt="&" />
-        <p>Zarezerwuj czas na spotkanie ></p>
-        <a href=""><div>WYBIERZ TERMIN</div></a>
+
+        <img class="contact__decor" src="./assets/and-icon.png" alt="" />
+
+        <p class="contact__book">Zarezerwuj czas na spotkanie &gt;</p>
+        <a
+          class="contact__cta"
+          href="https://calendly.com/TWOJ-LOGIN"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16M14 6l6 6-6 6" />
+          </svg>
+          Wybierz termin
+        </a>
       </section>
     </main>
 
