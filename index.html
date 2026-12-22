@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400&family=Rajdhani:wght@300;400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400&family=Rajdhani:wght@300;400&display=swap"
       rel="stylesheet"
     />
 
@@ -121,46 +121,54 @@
 
       <!-- ============ SERVICES ============ -->
       <section class="services" id="services">
-        <h3 class="title ivory">[usługi]</h3>
+        <h3 class="title ivory services__title-main">[usługi]</h3>
+        <div class="services__list" id="services-list"></div>
       </section>
 
       <!-- ============ PROJECTS ============ -->
 
+      <!-- projekty: lista główna + dom pasywny -->
       <section class="projects" id="projects">
-        <h3 class="title espresso">[projekty]</h3>
+        <h3 class="title espresso projects__title">[projekty]</h3>
         <p class="projects__tagline">między ideą, a formą</p>
-        <div class="projects__list" id="projects-list"></div>
+        <div class="projects__list" data-group="main"></div>
+        <div
+          class="projects__list projects__list--passive"
+          data-group="passive"
+        ></div>
       </section>
 
       <!-- ============ ABOUT ============ -->
       <section class="about" id="about">
-        <h3 class="title ivory">[o mnie]</h3>
-        <p>
-          Architekturą zajmuję się od czasów studiów na Wydziale Architektury
-          Politechniki Poznańskiej, gdzie równolegle zdobywałem pierwsze
-          doświadczenie zawodowe w autorskiej pracowni architektonicznej.
-        </p>
-        <p>
-          Od 2007 roku rozwijałem swoje umiejętności jako asystent architekta,
-          uczestnicząc w realizacji projektów na różnych etapach - od pierwszych
-          koncepcji aż po dokumentację wykonawczą.
-        </p>
-        <p>
-          Od 2017 roku prowadzę własną pracownię, tworząc przemyślane,
-          funkcjonalne oraz estetyczne projekty dopasowane do potrzeb inwestorów
-          i współczesnych wyzwań środowiskowych.
-        </p>
-        <p>
-          Zajmuję się projektowaniem różnych obiektów - od domów
-          jednorodzinnych, również tych w standardzie pasywnym i
-          zeroenergetycznym, przez obiekty wielorodzinne, aż po obiekty
-          użyteczności publicznej, usługowe, komercyjne i przemysłowe - w tym
-          hale i wiaty.
-        </p>
-        <p>
-          Łączę projektowanie z doświadczeniem w prowadzeniu budowy, dbając o
-          spójność całego procesu - od koncepcji po realizację.
-        </p>
+        <h3 class="title ivory about__title">[o mnie]</h3>
+        <div class="about__text">
+          <p class="about__tagline">
+            Architekturą zajmuję się od czasów studiów na Wydziale Architektury
+            Politechniki Poznańskiej, gdzie równolegle zdobywałem pierwsze
+            doświadczenie zawodowe w autorskiej pracowni architektonicznej.
+          </p>
+          <p class="about__tagline">
+            Od 2007 roku rozwijałem swoje umiejętności jako asystent architekta,
+            uczestnicząc w realizacji projektów na różnych etapach - od
+            pierwszych koncepcji aż po dokumentację wykonawczą.
+          </p>
+          <p class="about__tagline">
+            Od 2017 roku prowadzę własną pracownię, tworząc przemyślane,
+            funkcjonalne oraz estetyczne projekty dopasowane do potrzeb
+            inwestorów i współczesnych wyzwań środowiskowych.
+          </p>
+          <p class="about__tagline">
+            Zajmuję się projektowaniem różnych obiektów - od domów
+            jednorodzinnych, również tych w standardzie pasywnym i
+            zeroenergetycznym, przez obiekty wielorodzinne, aż po obiekty
+            użyteczności publicznej, usługowe, komercyjne i przemysłowe - w tym
+            hale i wiaty.
+          </p>
+          <p class="about__tagline">
+            Łączę projektowanie z doświadczeniem w prowadzeniu budowy, dbając o
+            spójność całego procesu - od koncepcji po realizację.
+          </p>
+        </div>
         <div class="adam-container">
           <img
             class="adam-photo"
@@ -168,7 +176,11 @@
             alt="Adam Nogaj"
             width="100%"
           />
-          <p><span>ADAM</span> <span>NOGAJ</span></p>
+          <p class="about__name">
+            <span class="about__name-light">ADAM</span
+            ><span class="about__name-bold">NOGAJ</span>
+          </p>
+
           <picture class="about-image-container">
             <source
               media="(min-width: 600px)"
@@ -186,28 +198,50 @@
       </section>
 
       <!-- ============ DETAIL ============ -->
-      <section></section>
+      <section class="projects projects--detail">
+        <div
+          class="projects__list projects--detail-first"
+          data-group="more"
+        ></div>
+        <h2 class="projects__heading">architektura detalu</h2>
+        <div class="projects__list" data-group="detail"></div>
+      </section>
 
       <!-- ============ CONTACT ============ -->
       <section class="contact" id="contact">
-        <h3 class="title espresso">[kontakt]</h3>
-        <p>Twoja przestrzeń zaczyna się od rozmowy</p>
-        <p>Zadaj pytanie ></p>
-        <form id="contact-form" class="contact-form" method="POST">
+        <h3 class="title espresso contact__title">[kontakt]</h3>
+        <h4 class="contact__lead">
+          Twoja przestrzeń<br />zaczyna się od rozmowy
+        </h4>
+        <p class="contact__ask">Zadaj pytanie &gt;</p>
+
+        <form
+          id="contact-form"
+          class="contact__form"
+          action="https://formspree.io/f/xgaypaly"
+          method="POST"
+        >
+          <label class="sr-only" for="name">Imię</label>
           <input
-            type="text"
             id="name"
             name="name"
+            type="text"
             placeholder="Imię"
+            autocomplete="name"
             required
           />
+
+          <label class="sr-only" for="email">Email</label>
           <input
-            type="email"
             id="email"
             name="email"
+            type="email"
             placeholder="Email"
+            autocomplete="email"
             required
           />
+
+          <label class="sr-only" for="message">Treść</label>
           <textarea
             id="message"
             name="message"
@@ -215,25 +249,71 @@
             placeholder="Treść"
             required
           ></textarea>
-          <button type="submit">Wyślij</button>
+
+          <!-- pułapka na boty: człowiek tego pola nie widzi -->
+          <input
+            type="text"
+            name="_gotcha"
+            class="sr-only"
+            tabindex="-1"
+            autocomplete="off"
+            aria-hidden="true"
+          />
+
+          <button class="contact__submit" type="submit">
+            wyślij
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <path d="M4 12h16M14 6l6 6-6 6" />
+            </svg>
+          </button>
+
+          <p class="contact__status" role="status" aria-live="polite"></p>
         </form>
-        <img class="and-icon" src="./assets/&.png" alt="&" />
-        <p>Zarezerwuj czas na spotkanie ></p>
-        <a href=""><div>WYBIERZ TERMIN</div></a>
+
+        <img class="contact__decor" src="./assets/and-icon.png" alt="" />
+
+        <p class="contact__book">Zarezerwuj czas na spotkanie &gt;</p>
+        <a
+          class="contact__cta"
+          href="https://calendly.com/TWOJ-LOGIN"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <path d="M4 12h16M14 6l6 6-6 6" />
+          </svg>
+          Wybierz termin
+        </a>
       </section>
     </main>
 
     <!-- ============ FOOTER  ============ -->
-    <footer class="site-footer">
-      <img class="an-logo" src="./assets/logo-an.png" alt="AN" />
-      <p>BIURO PROJEKTOWE AN-ARCHITEKT ADAM NOGAJ</p>
-      <p>UL. TOPOLOWA 9</p>
-      <p>64-510 WRONKI</p>
-      <p>NIP 7872011923</p>
-      <p>660 - 699 - 215</p>
-      <p>AN13@WP.PL</p>
+    <footer class="footer">
+      <img class="footer__logo" src="./assets/logo-an.png" alt="AN" />
+      <p class="footer__name">BIURO PROJEKTOWE AN-ARCHITEKT ADAM NOGAJ</p>
+      <p class="footer__data">UL. TOPOLOWA 9</p>
+      <p class="footer__data">64-510 WRONKI</p>
+      <p class="footer__data">NIP 7872011923</p>
+      <p class="footer__data">660 - 699 - 215</p>
+      <p class="footer__data">AN13@WP.PL</p>
       <div>
-        <p>
+        <p class="footer__social">
           <img src="./assets/fb.png" alt="social-logo" /> <span>FACEBOOK</span>
         </p>
       </div>

@@ -1,5 +1,12 @@
 @use "variables" as *;
 
+html {
+  scroll-behavior: smooth;
+}
+
+main {
+  counter-reset: project;
+}
 body {
   margin: 0;
 }
@@ -19,10 +26,13 @@ body {
 .about {
   background: $espresso-950;
 }
+
+.services__title-main,
+.about__title {
+  padding: 3.5rem 1rem 5rem 1rem;
+}
 .title {
   margin: 0;
-  padding: 3.5rem 1rem 1.5rem 1rem;
-  padding-inline: 1rem;
   @include manrope-body-extra-light;
 }
 .espresso {
@@ -34,13 +44,20 @@ body {
 
 .projects {
   background-color: $ivory;
-  padding-block-end: 2.5rem;
-
+  &__title {
+    padding: 3.5rem 1rem 1.5rem 1rem;
+  }
   &__list {
     display: flex;
     flex-direction: column;
     gap: 3.5rem;
-    counter-reset: project;
+    padding-block-end: 3.5rem;
+
+    &--passive {
+      padding-inline: 1rem;
+      padding-block: 5rem;
+      gap: 2rem;
+    }
   }
 
   &__tagline {
@@ -53,7 +70,6 @@ body {
 
   &__item {
     margin: 0;
-    counter-increment: project;
   }
 
   // ramka o stałych proporcjach, przycina przybliżone zdjęcie
@@ -71,19 +87,74 @@ body {
   }
 
   &__number {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    counter-increment: project; // rośnie tylko tam, gdzie jest podpis
     margin-top: 0.5rem;
-    padding-left: 0.5rem;
+    padding: 0 0.5rem 0.5rem;
     border-bottom: 1px solid $papaya;
-    text-align: left;
     @include manrope-form-extra-light($papaya);
 
     &::before {
       content: counter(project, decimal-leading-zero);
     }
   }
+  &--detail {
+    padding-block: 7.5rem;
+    padding-inline: 1rem;
+  }
+  &__list--passive,
+  &--detail {
+    background: $papaya;
+    .projects__number {
+      color: $espresso-900;
+      border-bottom-color: $espresso-900;
+    }
+  }
+  &--detail-first {
+    padding-block-end: 0;
+  }
+  &__heading {
+    text-align: right;
+    padding-block: 3.5rem;
+    margin: 0;
+    @include rajdhani-h2-light($espresso-900);
+  }
 }
-html {
-  scroll-behavior: smooth;
+
+.about {
+  &__title {
+    text-align: right;
+    margin: 0;
+  }
+  &__tagline {
+    @include manrope-body-extra-light($ivory);
+    padding-inline: 1rem;
+  }
+  &-image-container {
+    display: flex;
+  }
+  &__text {
+    padding-block-end: 5rem;
+  }
+}
+.about__name {
+  margin: 0;
+  padding-inline: 0.25rem;
+  font-family: $font-manrope; // albo font z makiety
+  font-size: 16.7vw; // dopasuj, patrz niżej
+  line-height: 1;
+  white-space: nowrap; // nie zawijaj do drugiej linii
+  color: $seashell;
+  padding-block-end: 5rem;
+
+  &-light {
+    font-weight: 200;
+  }
+  &-bold {
+    font-weight: 700;
+  }
 }
 
 .site-header {
@@ -187,5 +258,248 @@ html {
     text-transform: uppercase;
     text-decoration: none;
     @include rajdhani-small-regular($espresso-950);
+  }
+}
+.services {
+  background: $espresso-950;
+  padding-block-end: 1rem;
+
+  &__list {
+    counter-reset: service;
+    padding-inline: 1rem;
+  }
+
+  &__heading {
+    margin: 0;
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100%;
+    padding-block: 0.875rem;
+    background: none;
+    border: 0;
+    text-align: left;
+    cursor: pointer;
+
+    // numer generuje licznik, więc nowe usługi numerują się same
+    &::before {
+      counter-increment: service;
+      content: counter(service, decimal-leading-zero);
+      display: inline-block;
+      transform-origin: left center;
+      transition:
+        color 0.3s,
+        transform 0.3s;
+      @include manrope-body-extra-light;
+      color: $ivory;
+    }
+
+    &[aria-expanded="true"] {
+      &::before {
+        color: $papaya;
+        transform: translateY(-0.1rem) scale(0.9);
+      }
+
+      .services__title {
+        @include rajdhani-small-regular($papaya);
+      }
+    }
+  }
+
+  &__title {
+    @include rajdhani-small-light($ivory);
+    transition: color 0.3s;
+  }
+
+  // animowane rozwijanie bez znajomości wysokości
+  &__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden; // zamknięta treść nie łapie fokusu klawiatury
+    transition:
+      grid-template-rows 0.35s ease,
+      visibility 0s linear 0.35s;
+
+    &.is-open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition:
+        grid-template-rows 0.35s ease,
+        visibility 0s;
+    }
+  }
+
+  &__panel-inner {
+    overflow: hidden;
+    min-height: 0;
+    padding-inline: 0.5rem;
+  }
+
+  &__text {
+    margin: 0;
+    padding-block: 0.5rem 1.5rem;
+    @include manrope-body-extra-light($seashell);
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 11rem;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+  }
+}
+.footer {
+  background: $papaya;
+  padding: 1.5rem 1rem;
+  &__logo {
+    width: 5.375rem;
+    height: 4.75rem;
+    aspect-ratio: 43/38;
+  }
+  &__name {
+    @include rajdhani-small-regular($black);
+  }
+  &__data {
+    margin: 0;
+    @include rajdhani-button-regular($black);
+  }
+  &__social {
+    display: flex;
+    align-items: center;
+    @include rajdhani-button-regular($black);
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__panel {
+    transition: none;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.contact {
+  position: relative;
+  overflow: hidden; // dekoracja nie wystaje poza sekcję
+  background: $ivory;
+  padding: 5rem 1rem 2.5rem;
+
+  &__lead {
+    margin: 0;
+    padding-block: 2.5rem;
+    @include rajdhani-h3-regular($espresso-950);
+  }
+
+  &__ask {
+    margin: 0;
+    padding-block-end: 1.5rem;
+    @include rajdhani-h4-light($espresso-900);
+    opacity: 0.6;
+  }
+
+  &__form {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+
+    input,
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 0.75rem 0;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid $espresso-950;
+      border-radius: 0;
+      color: $espresso-950;
+      @include rajdhani-small-regular($espresso-950);
+
+      &::placeholder {
+        color: $espresso-950;
+        opacity: 1;
+      }
+
+      &:focus-visible {
+        outline: none;
+        border-bottom-color: $papaya;
+      }
+    }
+
+    textarea {
+      resize: none;
+      min-height: 7rem;
+    }
+  }
+
+  &__submit {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    @include rajdhani-small-regular($espresso-950);
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+  }
+
+  &__status {
+    margin: 0;
+    min-height: 1.5em; // żeby komunikat nie przesuwał układu
+    @include rajdhani-small-regular($espresso-950);
+  }
+
+  &__decor {
+    display: block;
+    width: 60%;
+    margin: 1rem 0 0 -1rem;
+    opacity: 0.9;
+    pointer-events: none;
+  }
+
+  &__book {
+    margin: 1rem 0 1rem;
+    text-align: right;
+    @include rajdhani-h4-light($espresso-900);
+    opacity: 0.6;
+  }
+
+  &__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-left: auto; // przycisk po prawej, jak na makiecie
+    padding: 0.75rem 1rem;
+    background: $papaya;
+    color: $espresso-950;
+    text-decoration: none;
+    text-transform: uppercase;
+    @include rajdhani-small-regular($espresso-950);
+    letter-spacing: 0.04em;
+
+    &:focus-visible {
+      outline: 2px solid $espresso-950;
+      outline-offset: 2px;
+    }
   }
 }
