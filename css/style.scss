@@ -41,7 +41,9 @@ body {
 .ivory {
   color: $ivory;
 }
-
+.section-banner-container {
+  display: flex;
+}
 .projects {
   background-color: $ivory;
   &__title {
@@ -262,7 +264,6 @@ body {
 }
 .services {
   background: $espresso-950;
-  padding-block-end: 1rem;
 
   &__list {
     counter-reset: service;
@@ -341,7 +342,7 @@ body {
   &__text {
     margin: 0;
     padding-block: 0.5rem 1.5rem;
-    @include manrope-body-extra-light($seashell);
+    @include manrope-eyebrow-extra-light($seashell);
   }
 
   &__img {
@@ -575,5 +576,93 @@ $bp-nav: 900px;
   }
   .hero-inner {
     padding: 10rem 2.5rem 10rem 31.25rem;
+  }
+}
+$bp-services: 900px; // ten sam breakpoint co nawigacja
+
+@media (min-width: $bp-services) {
+  .services {
+    &__title-main {
+      padding-block-start: 5rem;
+      padding-block-end: 0;
+      padding-inline-start: 2.5rem;
+      @include manrope-eyebrow-extra-light;
+    }
+    &__list {
+      display: grid;
+      grid-template-columns: 5fr 6fr;
+      // wiersz 1: elastyczny odstęp, potem po jednym wierszu na tytuł
+      grid-template-rows: 1fr repeat(var(--count, 7), auto);
+      column-gap: 4rem;
+      padding: 5rem 2.5rem;
+    }
+
+    // item "znika" z układu, jego dzieci trafiają do gridu listy
+    &__item {
+      display: contents;
+    }
+
+    &__heading {
+      grid-column: 1;
+      grid-row: var(--row); // ustawiane w renderServices.ts
+    }
+
+    &__title {
+      @include rajdhani-h3-light($ivory);
+    }
+
+    &__trigger {
+      padding-block: 0.25rem;
+      transition: transform 0.3s ease;
+
+      &[aria-expanded="true"] {
+        transform: translateX(1.5rem);
+
+        .services__title {
+          @include rajdhani-h3-regular($papaya);
+        }
+      }
+    }
+
+    // panele: prawa kolumna, wszystkie w tym samym miejscu, przy dole
+    &__panel {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: end;
+      grid-template-rows: 1fr; // bez animacji wysokości
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 0.3s,
+        visibility 0s linear 0.3s;
+
+      &.is-open {
+        opacity: 1;
+        pointer-events: auto;
+        transition:
+          opacity 0.3s,
+          visibility 0s;
+      }
+    }
+
+    &__panel-inner {
+      overflow: visible;
+      padding-inline: 0;
+    }
+
+    &__img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 10;
+      margin-bottom: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .services__panel,
+  .services__trigger,
+  .services__trigger::before {
+    transition: none;
   }
 }

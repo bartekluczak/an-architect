@@ -53,6 +53,10 @@ body {
   color: #faf2e9;
 }
 
+.section-banner-container {
+  display: flex;
+}
+
 .projects {
   background-color: #faf2e9;
 }
@@ -265,7 +269,6 @@ body {
 
 .services {
   background: #231f1a;
-  padding-block-end: 1rem;
 }
 .services__list {
   counter-reset: service;
@@ -335,7 +338,7 @@ body {
   margin: 0;
   padding-block: 0.5rem 1.5rem;
   font-family: "Manrope", sans-serif;
-  font-size: 0.875rem;
+  font-size: 1.125rem;
   font-weight: 200;
   color: #fffcf9;
 }
@@ -593,5 +596,80 @@ body {
   }
   .hero-inner {
     padding: 10rem 2.5rem 10rem 31.25rem;
+  }
+}
+@media (min-width: 900px) {
+  .services__title-main {
+    padding-block-start: 5rem;
+    padding-block-end: 0;
+    padding-inline-start: 2.5rem;
+    font-family: "Manrope", sans-serif;
+    font-size: 1.125rem;
+    font-weight: 200;
+  }
+  .services__list {
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    grid-template-rows: 1fr repeat(var(--count, 7), auto);
+    -moz-column-gap: 4rem;
+         column-gap: 4rem;
+    padding: 5rem 2.5rem;
+  }
+  .services__item {
+    display: contents;
+  }
+  .services__heading {
+    grid-column: 1;
+    grid-row: var(--row);
+  }
+  .services__title {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 300;
+    color: #faf2e9;
+  }
+  .services__trigger {
+    padding-block: 0.25rem;
+    transition: transform 0.3s ease;
+  }
+  .services__trigger[aria-expanded=true] {
+    transform: translateX(1.5rem);
+  }
+  .services__trigger[aria-expanded=true] .services__title {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 1.75rem;
+    font-weight: 400;
+    color: #ffa642;
+  }
+  .services__panel {
+    grid-column: 2;
+    grid-row: 1/-1;
+    align-self: end;
+    grid-template-rows: 1fr;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, visibility 0s linear 0.3s;
+  }
+  .services__panel.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity 0.3s, visibility 0s;
+  }
+  .services__panel-inner {
+    overflow: visible;
+    padding-inline: 0;
+  }
+  .services__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/10;
+    margin-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .services__panel,
+  .services__trigger,
+  .services__trigger::before {
+    transition: none;
   }
 }/*# sourceMappingURL=style.css.map */
