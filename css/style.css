@@ -530,4 +530,68 @@ body {
 .contact__cta:focus-visible {
   outline: 2px solid #231f1a;
   outline-offset: 2px;
+}
+
+@media (min-width: 900px) {
+  .site-header {
+    padding: 1.5rem 2rem;
+  }
+  .site-header__logo img {
+    height: 5.5rem;
+  }
+  .burger {
+    display: none;
+  }
+  .site-nav {
+    position: absolute;
+    inset: 0;
+    z-index: auto;
+    padding: 0;
+    background: none;
+    backdrop-filter: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+    pointer-events: none;
+  }
+  .site-nav__list {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2.125rem;
+    height: 100%;
+    padding: 1.5rem 2rem 0;
+    border-top: 0;
+  }
+  .site-nav__list li + li {
+    border-top: 0;
+  }
+  .site-nav__list li:last-child {
+    margin-left: auto;
+  }
+  .site-nav__list::before {
+    content: "";
+    flex: 1 1 0;
+  }
+  .site-nav__list li:last-child {
+    flex: 1 1 0;
+    display: flex;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+  .site-nav a {
+    display: inline-flex;
+    padding-block: 0;
+    pointer-events: auto;
+  }
+  .hero-text {
+    font-family: "Rajdhani", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #41280d;
+  }
+  .hero-inner {
+    padding: 10rem 2.5rem 10rem 31.25rem;
+  }
 }/*# sourceMappingURL=style.css.map */

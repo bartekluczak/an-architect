@@ -503,3 +503,77 @@ body {
     }
   }
 }
+$bp-nav: 900px;
+
+@media (min-width: $bp-nav) {
+  .site-header {
+    padding: 1.5rem 2rem;
+
+    &__logo img {
+      height: 5.5rem;
+    }
+  }
+
+  .burger {
+    display: none;
+  }
+
+  .site-nav {
+    position: absolute;
+    inset: 0;
+    z-index: auto;
+    padding: 0;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    transition: none;
+    pointer-events: none;
+
+    &__list {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2.125rem;
+      height: 100%;
+      padding: 1.5rem 2rem 0;
+      border-top: 0;
+
+      li + li {
+        border-top: 0;
+      }
+
+      // CTA po prawej, nadal w przepływie flexa, więc baseline działa
+      li:last-child {
+        margin-left: auto;
+      }
+
+      // lewy "przeciwwaga" tej samej szerokości, żeby cztery linki były w środku ekranu
+      &::before {
+        content: "";
+        flex: 1 1 0;
+      }
+
+      li:last-child {
+        flex: 1 1 0;
+        display: flex;
+        justify-content: flex-end;
+        margin-left: 0;
+      }
+    }
+
+    a {
+      display: inline-flex;
+      padding-block: 0;
+      pointer-events: auto;
+    }
+  }
+  .hero-text {
+    @include rajdhani-h2-light($espresso-900);
+  }
+  .hero-inner {
+    padding: 10rem 2.5rem 10rem 31.25rem;
+  }
+}
